@@ -4,7 +4,9 @@
   "description": "Development environment manager for Quark services",
   "tasks": {
     "dev": "deno run --watch --allow-read --allow-write --allow-env --allow-run --allow-net main.ts",
-    "start": "deno run --allow-read --allow-write --allow-env --allow-run --allow-net main.ts"
+    "start": "deno run --allow-read --allow-write --allow-env --allow-run --allow-net main.ts",
+    "test": "deno test --allow-read --allow-write --allow-env --allow-run --allow-net --no-check",
+    "test:coverage": "deno test --allow-read --allow-write --allow-env --allow-run --allow-net --no-check --coverage=coverage && deno coverage coverage --include='**/src/**' --include='**/main.ts'"
   },
   "imports": {
     "@std/cli": "jsr:@std/cli@^1.0.17",

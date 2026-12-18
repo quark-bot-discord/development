@@ -4,15 +4,7 @@
  * The ServiceManager provides centralized service management capabilities including
  * configuration loading, dependency resolution, health checking, and service type detection.
  * This enhanced version leverages specialized service modules for improved organization
- * and maint  async isServiceHealthy(service: string): Promise<boolean> {
-    try {
-      const healthStatus = await this.healthChecker.checkServiceHealth(service, 'default');
-      return healthStatus.status === 'healthy';
-    } catch (err) {
-      Logger.error(`Health check failed for ${service}: ${err instanceof Error ? err.message : String(err)}`);
-      return false;
-    }
-  }y.
+ * and maintainability.
  *
  * @since 1.0.0
  * @module ServiceManager

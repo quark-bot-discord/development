@@ -56,7 +56,7 @@ Deno.test("Integration - Service dependency resolution", async () => {
   const appServiceNames = Object.keys(appServices);
   if (appServiceNames.length > 0) {
     const serviceName = appServiceNames[0];
-    const dependencies = await serviceManager.getServiceDependenciesFromDefinitions(serviceName);
+    const dependencies = await serviceManager.getServiceDependencies(serviceName);
     
     assertExists(dependencies, `Should resolve dependencies for ${serviceName}`);
     assertEquals(Array.isArray(dependencies), true, `Dependencies for ${serviceName} should be an array`);

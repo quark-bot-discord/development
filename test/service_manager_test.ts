@@ -18,7 +18,7 @@ Deno.test("Service Manager - dependency resolution from definitions", async () =
   if (appServiceNames.length > 0) {
     // Test with the first available service
     const serviceName = appServiceNames[0];
-    const deps = await serviceManager.getServiceDependenciesFromDefinitions(serviceName);
+    const deps = await serviceManager.getServiceDependencies(serviceName);
     
     assertExists(deps, `${serviceName} should have dependency resolution`);
     assertEquals(Array.isArray(deps), true, "Dependencies should be an array");
@@ -33,7 +33,7 @@ Deno.test("Service Manager - infrastructure service dependencies", async () => {
   if (infraServiceNames.length > 0) {
     // Test with the first available infrastructure service
     const serviceName = infraServiceNames[0];
-    const deps = await serviceManager.getServiceDependenciesFromDefinitions(serviceName);
+    const deps = await serviceManager.getServiceDependencies(serviceName);
     
     assertExists(deps, `${serviceName} should have dependency resolution`);
     assertEquals(Array.isArray(deps), true, "Dependencies should be an array");
@@ -44,7 +44,7 @@ Deno.test("Service Manager - unknown service fallback", async () => {
   const serviceManager = ServiceManager.getInstance();
   
   // Test with a service that doesn't exist in definitions
-  const unknownDeps = await serviceManager.getServiceDependenciesFromDefinitions("non-existent-service");
+  const unknownDeps = await serviceManager.getServiceDependencies("non-existent-service");
   
   // Should fallback to manifest-based approach and return empty array
   assertExists(unknownDeps, "Should handle unknown services gracefully");
@@ -61,10 +61,10 @@ Deno.test("Service Manager - dependency caching", async () => {
     const serviceName = appServiceNames[0];
     
     // First call
-    const deps1 = await serviceManager.getServiceDependenciesFromDefinitions(serviceName);
+    const deps1 = await serviceManager.getServiceDependencies(serviceName);
     
     // Second call should use cache
-    const deps2 = await serviceManager.getServiceDependenciesFromDefinitions(serviceName);
+    const deps2 = await serviceManager.getServiceDependencies(serviceName);
     
     assertEquals(deps1, deps2, "Dependencies should be cached");
     assertEquals(deps1.length, deps2.length, "Cached dependencies should have same length");
@@ -81,13 +81,13 @@ Deno.test("Service Manager - cache clearing", async () => {
     const serviceName = appServiceNames[0];
     
     // Load some dependencies to populate cache
-    await serviceManager.getServiceDependenciesFromDefinitions(serviceName);
+    await serviceManager.getServiceDependencies(serviceName);
     
     // Clear cache
     serviceManager.clearManifestCache();
     
     // Should still work after cache clear
-    const deps = await serviceManager.getServiceDependenciesFromDefinitions(serviceName);
+    const deps = await serviceManager.getServiceDependencies(serviceName);
     assertExists(deps, "Should work after cache clear");
     assertEquals(Array.isArray(deps), true, "Should return an array after cache clear");
   }
